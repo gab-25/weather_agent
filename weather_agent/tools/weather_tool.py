@@ -1,5 +1,6 @@
 import datetime
 import requests
+from langchain_core.tools import tool
 
 
 def _get_geocoding(location: str) -> dict:
@@ -7,7 +8,11 @@ def _get_geocoding(location: str) -> dict:
     return dict(response.json()).get('results')[0]
 
 
+@tool
 def get_weather(location: str) -> str:
+    """
+    get today weather for location from open-meteo api
+    """
     try:
         geocoding = _get_geocoding(location)
         city = geocoding.get('name')
@@ -21,7 +26,7 @@ def get_weather(location: str) -> str:
         if data is not None:
             temperature = list(data["hourly"]["temperature_2m"])
             precip_probability = list(data["hourly"]["precipitation_probability"])
-            return f"Il meteo a {city} per il {datetime.date} ha temperature che vanno da {min(temperature)} a {max(temperature)} con probilità precipitazione del {max(precip_probability)}%."
+            return f"Il meteo a {city} per il {datetime.date.today()} ha temperature che vanno da {min(temperature)} a {max(temperature)} con probilità precipitazione del {max(precip_probability)}%."
         else:
             return f"Non ho previsioni disponibili per {city} in quella data."
     except Exception as ex:

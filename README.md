@@ -1,2 +1,2 @@
 # weather_agent
-Example agent AI with Google ADK
+Example agent AI with LangChain
